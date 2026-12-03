@@ -646,5 +646,7 @@ export function offsetsFor(uaString) {
   if (!m) return { key: null, off: null };
 
   const key = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
-  return { key, off: PS4[key] || null };
+  // Experimental compatibility route: 14.04 deliberately reuses the 14.02 table.
+  const offsetKey = key === "14.04" ? "14.02" : key;
+  return { key, offsetKey, off: PS4[offsetKey] || null };
 }
