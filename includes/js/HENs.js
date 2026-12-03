@@ -107,11 +107,11 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.02 || fwNum < 5.05) ? true : false;
+    var hideGoldHEN = (fwNum > 14.04 || fwNum < 5.05) ? true : false;
     
     var hidenexHEN = !devMode;
 
-    var hidePS4HEN = (fwNum > commonMax && fwNum != 4.55 && fwNum != 4.74) ? true : false;
+    var hidePS4HEN = (fwNum > Math.max(commonMax, 14.04) && fwNum != 4.55 && fwNum != 4.74) ? true : false;
 
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');
@@ -124,7 +124,7 @@ function updateHenFlavorVisibility(fwVersion) {
     var PS4HENInputExploit = document.getElementById('PS4HEN-label-exploit');
     var silverHENInputInitial = document.getElementById('silverhen-label-initial');
     var silverHENInputExploit = document.getElementById('silverhen-label-exploit');
-    var hideSilverHEN = (fwNum !== 14.02);
+    var hideSilverHEN = (fwNum !== 14.02 && fwNum !== 14.04);
 
     if (silverHENInputInitial) toggleVisibility(silverHENInputInitial.id, !hideSilverHEN);
     if (silverHENInputExploit) toggleVisibility(silverHENInputExploit.id, !hideSilverHEN);
