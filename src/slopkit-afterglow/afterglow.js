@@ -150,14 +150,17 @@ let BOOTSTRAP = null;
 let FW_KEY = "";
 
 function setFirmware(fw) {
-  const f = FIRMWARE[fw];
-  if (!f || !PATCH_TABLE[fw] || !BOOTSTRAP_TABLE[fw]) return false;
+  // Experimental 14.04 route: deliberately reuse the complete 14.02
+  // kernel, patch, and bootstrap tables rather than inventing new offsets.
+  const tableFw = fw === "14.04" ? "14.02" : fw;
+  const f = FIRMWARE[tableFw];
+  if (!f || !PATCH_TABLE[tableFw] || !BOOTSTRAP_TABLE[tableFw]) return false;
   K = f;
   PADDING = f.padding;
-  PATCHES = PATCH_TABLE[fw];
-  BOOTSTRAP = BOOTSTRAP_TABLE[fw];
+  PATCHES = PATCH_TABLE[tableFw];
+  BOOTSTRAP = BOOTSTRAP_TABLE[tableFw];
   GH.rvaKmem = f.ghKmem;
-  FW_KEY = fw;
+  FW_KEY = tableFw;
   return true;
 }
 
