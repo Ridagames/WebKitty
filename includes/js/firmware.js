@@ -120,7 +120,7 @@
  function getPs4FwVersion() {
      var userAgent = navigator.userAgent;
      if (!isPS4Console()) return null;
-     var match = userAgent.match(/PlayStation 4\\/([0-9.]+)/);
+     var match = userAgent.match(/PlayStation 4\/([0-9.]+)/);
      if (match) return match[1];
      var start = userAgent.indexOf('5.0 (') + 19;
      var end = userAgent.indexOf(') Apple');
